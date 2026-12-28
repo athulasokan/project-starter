@@ -26,11 +26,14 @@ jobs:
             exit 1
           fi
 
-      - name: Validate JSON and YAML syntax
+      - name: Set up Python 3.13
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: |
+
+      - name: Validate JSON files
+        shell: bash
+        run: |
           python -c '
           import json, pathlib
           for p in pathlib.Path(".").rglob("*.json"):
