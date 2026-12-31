@@ -1,17 +1,17 @@
-# Project & Lab Workspace Template
+# Project & Coursework Starter
 
-A clean, lightweight GitHub template repository that I maintain for B.Tech Computer Science coursework and upcoming Network Engineering and Cybersecurity projects.
+A simple template repository I use when starting a new college assignment, lab, or Python project so folders, `.gitignore`, and checks are already in place.
 
-## Purpose & Objectives
+## Why I Keep This
 
-Starting new coursework repositories or lab folders with consistent structure helps prevent broken links, accidental secret leaks, and messy commit histories. This repository provides:
+When starting a new repository, it is easy to miss `.gitignore` rules, break links in documentation, or accidentally commit `.env` or key files. This template gives me a clean starting point with:
 
-- **Baseline project configuration** (`.gitignore`, `.editorconfig`, MIT `LICENSE`) suitable for cross-platform development on Windows and Linux.
-- **Standardized collaboration templates** for Pull Requests and Issues under `.github/`.
-- **A working repository hygiene checker** (`scripts/check_repo.py`) with automated `unittest` coverage (`tests/test_check_repo.py`) that runs both locally and in GitHub Actions CI.
-- **Portable documentation** covering a standard branch-and-PR Git workflow and a pre-push security checklist.
+- Basic configuration files (`.gitignore`, `.editorconfig`, MIT `LICENSE`).
+- Pull Request and Issue templates under `.github/`.
+- A small Python script ([`scripts/check_repo.py`](scripts/check_repo.py)) and unit tests ([`tests/test_check_repo.py`](tests/test_check_repo.py)) that run on GitHub Actions whenever I push changes.
+- Short notes on Git commands ([`docs/git-workflow.md`](docs/git-workflow.md)) and a pre-push check ([`docs/project-checklist.md`](docs/project-checklist.md)).
 
-## Repository Structure
+## Folder Structure
 
 ```text
 .
@@ -37,46 +37,46 @@ Starting new coursework repositories or lab folders with consistent structure he
 └── README.md
 ```
 
-## Functional Verification Tool (`scripts/check_repo.py`)
+## What `scripts/check_repo.py` Checks
 
-Rather than serving as an empty documentation template, this repository includes a dependency-free Python 3.13 verification script that checks:
+The check script uses Python's standard library (no extra packages needed) to verify:
 
-1. Required baseline files (`README.md`, `.gitignore`, `.editorconfig`, `LICENSE`) exist and are non-empty.
-2. No sensitive files (`.env`, `*.pem`, `*.key`, `id_ed25519*`, `id_rsa*`) are accidentally tracked in the repository.
-3. No unresolved Git merge conflict markers remain in text files.
-4. Any `.json` files parse cleanly.
-5. Relative Markdown links and image paths resolve to real files in the repository.
+1. `README.md`, `.gitignore`, `.editorconfig`, and `LICENSE` exist and are not empty.
+2. Sensitive files (`.env`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `id_rsa*`, `id_ed25519*`) are not tracked in the repo.
+3. No merge conflict markers are left in text files.
+4. Any `.json` files in the repo are valid JSON.
+5. Relative Markdown links and image paths point to real files.
 
-### Running Locally
+### Run Locally
 
-Requires **Python 3.10+** (tested with **Python 3.13**; no external packages required):
+Requires Python 3.10 or newer (tested on Python 3.13):
 
 ```bash
 python scripts/check_repo.py
 python -m unittest discover -s tests -v
 ```
 
-Example output on a clean repository:
+Output when everything passes:
 
 ```text
-PASS: Checked 14 files and 3 relative links with 0 issues.
+PASS: Checked 14 files and 7 relative links with 0 issues.
 ```
 
-## Documentation
+## Docs
 
-- [Git Workflow Guide](docs/git-workflow.md) — Branching, verifying, committing, and opening Pull Requests with standard Git commands.
-- [Pre-Push Project Checklist](docs/project-checklist.md) — Quick security and documentation review before pushing to GitHub.
+- [Git Workflow Notes](docs/git-workflow.md)
+- [Pre-Push Checklist](docs/project-checklist.md)
 
-## Technologies Used
+## Tools Used
 
-- **Python 3.13** (standard library only — `pathlib`, `re`, `json`, `argparse`, `unittest`)
-- **Git & GitHub Actions** (automated verification on pushes and pull requests to `main`)
-- **EditorConfig** (consistent UTF-8 encoding, line endings, and indentation across editors)
+- Python 3.13 (standard library only)
+- Git and GitHub Actions
+- EditorConfig
 
 ## Author
 
 **Athul Krishna Asokan**  
 B.Tech Computer Science and Engineering · Adi Shankara Institute of Engineering and Technology (KTU)  
-GitHub: [github.com/athulasokan](https://github.com/athulasokan) · LinkedIn: [linkedin.com/in/athul-krishna-asokan-5b4107376](https://www.linkedin.com/in/athul-krishna-asokan-5b4107376)
+[GitHub](https://github.com/athulasokan) · [LinkedIn](https://www.linkedin.com/in/athul-krishna-asokan-5b4107376)
 
 Licensed under the [MIT License](LICENSE).
