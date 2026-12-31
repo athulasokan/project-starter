@@ -1,4 +1,4 @@
-name: Repo Hygiene CI
+name: Repository CI
 
 on:
   push:
@@ -10,33 +10,19 @@ permissions:
   contents: read
 
 jobs:
-  hygiene-check:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Check required docs and merge markers
-        shell: bash
-        run: |
-          test -f README.md
-          test -f .gitignore
-          if grep -rnE '^(<<<<<<<|=======|>>>>>>>)' . --exclude-dir=.git; then
-            echo "Found unresolved merge conflict markers"
-            exit 1
-          fi
 
       - name: Set up Python 3.13
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
-      - name: Validate JSON files
-        shell: bash
-        run: |
-          python -c '
-          import json, pathlib
-          for p in pathlib.Path(".").rglob("*.json"):
-              json.loads(p.read_text(encoding="utf-8"))
-              print(f"OK JSON: {p}")
-          '
+      - name: Run repository hygiene checks
+        run: python scripts/check_repo.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
